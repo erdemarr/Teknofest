@@ -160,3 +160,18 @@ Kapalı bir alanda, kameranın tamamen sabit olduğu ve hedeflerin 5-15 metre me
    - _Etkisi:_ Hedef 5 metre gibi yakın bir mesafeden hızlı geçtiğinde veya kamera titreşime maruz kaldığında balonun keskin kenarları erir, kırmızı rengi arka plan rengiyle karışarak soluklaşır. Renk doygunluğu düştüğü için balon filtreye takılmaz ve tespit tamamen kaçırılır.
    - _Nasıl Fark Ederiz?_ Görüntü karesi üzerinde hesaplanan _Laplacian varyansı_ (keskinlik skoru) değerinin belirlenen eşiğin altına düşmesinden ve hedefin hareket hızı arttığı anlarda tespit sayısının sıfırlanmasından anlaşılır.
    - _Ne Yaparız?_ Yazılımsal keskinleştirme filtreleri gerçek zamanlı sistemde gürültüyü artıracağı için öncelikle donanımsal müdahale yapar; kameranın **pozlama süresini (shutter speed / exposure time) düşürür** ve ışık kaybını dengelemek için sensör kazancını (ISO/Gain) artırırım. Böylece hızlı hareket eden balonlar dahi karelerde keskin ve net yakalanır.
+
+## B5. Demo Denemesi (İsteğe Bağlı)
+
+- **Kullanılan Demo Linki:** https://huggingface.co/spaces/Xenova/yolov9-web _(YOLOv9 Object Detection w/ Transformers.js)_
+
+- **Gözlemler:**
+  1. Tarayıcı üzerinden doğrudan çalışan bu demoyu farklı açılardan ve karmaşık arka planlara sahip birkaç örnek görsel ile test ettim.
+
+  2. Modelin görseldeki insan, araç ve nesneleri milisaniyeler içinde algılayıp etraflarına sınırlayıcı kutu (bounding box) çizdiğini ve her kutunun üzerine sınıf etiketiyle birlikte güven skorunu (confidence score) yazdığını gözlemledim.
+
+  3. Ön plandaki büyük ve net nesnelerde güven skorunun 0.85 ile 0.95 arasında oldukça yüksek çıktığı, arka planda kalan veya kısmen başka bir nesnenin arkasında gizlenen küçük nesnelerde ise skorun 0.40–0.55 bandına düştüğü görüldü.
+
+  4. Arayüzdeki güven eşiği (confidence threshold) kaydırıcısını düşürdüğümde daha uzaktaki küçük nesneler yakalanabilse de arka plandaki dokularda yanlış pozitif (false positive) kutular oluşmaya başladı.
+
+  5. Ayrıca tek karede birbirine çok yakın duran nesnelerde IoU tabanlı bastırma (Non-Maximum Suppression) sayesinde aynı nesne üzerine üst üste binen fazladan kutuların elendiği ve tek bir temiz tespit sunulduğu gözlemlendi.
